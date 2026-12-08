@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STUDIO131 · Dr. Koka · Fechamento de Setembro e Outubro de 2026</title>
+<title>STUDIO131 · Dr. Koka · Fechamento de Novembro de 2026</title>
 <style>
+
 
 /* ===== FONTES ===== */
 @font-face {
@@ -486,34 +487,72 @@ body {
 
   .tabela-comparativa { padding: 14px 10px; }
 
-  /* Tabelas comparativas: continuam em colunas (nunca viram scroll lateral nem cards
-     empilhados por padrão) — só ficam bem mais apertadas. Para cada tabela real do
-     documento, dê à sua div.tabela-comparativa uma classe própria (ex: tc-3meses,
-     tc-origem) e defina a largura de cada coluna dentro deste media query, proporcional
-     ao conteúdo (coluna de texto/rótulo mais larga, colunas de número mais estreitas) —
-     ver clients/ativos/dr-fabricio-duarte/analises/set-2026.html como referência real
-     de como isso foi calibrado para 3 tabelas diferentes (5, 4 e 3 colunas). */
-  .tabela-comparativa table {
-    width: 100%;
-    min-width: 0;
-    table-layout: fixed;
-    border-collapse: collapse;
+  /* Tabelas comparativas e Top 10: empilhadas em cards no mobile, uma linha
+     rótulo:valor por coluna (substitui a 1ª tentativa, rolagem lateral, e a
+     2ª, fixed+fonte reduzida — pedido explícito de Igor, 12/11/2026; ver
+     design-system-dashboard.md). Cada <td> carrega data-label com o texto
+     do th correspondente; a 1ª coluna (e, na Top 10, a 1ª+2ª juntas) vira o
+     título do card em vez de uma linha rótulo:valor. */
+  .tabela-comparativa thead, .tabela-top10 thead { display: none; }
+  .tabela-comparativa tbody, .tabela-top10 tbody { display: block; }
+  .tabela-comparativa tr, .tabela-top10 tr {
+    display: block;
+    border: 1px solid var(--neutro-200);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
   }
-  .tabela-comparativa th, .tabela-comparativa td {
-    font-size: 9.5px;
-    line-height: 1.25;
-    padding: 4px 2px;
-    word-break: break-word;
-    white-space: normal;
-    vertical-align: middle;
+  .tabela-comparativa tr:last-child, .tabela-top10 tr:last-child { margin-bottom: 0; }
+  .tabela-comparativa td, .tabela-top10 td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: none;
+    font-size: 13px;
+    text-align: right;
   }
-  .tabela-comparativa th { font-size: 8.5px; padding-bottom: 5px; }
+  .tabela-comparativa td::before, .tabela-top10 td::before {
+    content: attr(data-label);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--cor-texto-terciario);
+    text-align: left;
+    flex: 0 0 auto;
+  }
+  .tabela-comparativa td:first-child {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: left;
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--neutro-100);
+  }
+  .tabela-comparativa td:first-child::before { content: none; }
 
-  /* Top 10 (muitas colunas, inclusive links) mantém rolagem horizontal própria — único caso aceito */
-  .tabela-top10 { padding: 16px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .tabela-top10 table { min-width: 640px; font-size: 13px; }
-  .tabela-top10 th { font-size: 11.5px; }
-  .tabela-top10 td { font-size: 13px; }
+  /* Top 10: nº + conteúdo (link) formam o título do card, na mesma linha */
+  .tabela-top10 td:nth-child(1) {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 6px;
+  }
+  .tabela-top10 td:nth-child(1)::before { content: none; }
+  .tabela-top10 td:nth-child(2) {
+    display: inline;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .tabela-top10 td:nth-child(2)::before { content: none; }
+  .tabela-top10 td:nth-child(3) {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--neutro-100);
+  }
 
   .tabela-top10 > .tagline,
   .tabela-comparativa > .tagline { font-size: 12.5px; }
@@ -546,37 +585,55 @@ body {
   .rodape { font-size: 11.5px; }
 }
 
-/* ===== DOIS MESES POR CARD ===== */
+
+/* ===== NOV/2026 — extras ===== */
+.tabela-top10 > .tagline { font-size: 12.5px; line-height: 1.55; color: var(--cor-texto-secundario); }
+.intro-bloco { font-size: 13px; color: var(--cor-texto-secundario); margin: -4px 0 12px; }
 .dois-meses { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 6px; }
-.dois-meses .mes, .hero-dois-meses .mes-hero { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--cor-texto-terciario); margin-bottom: 4px; }
-.card .valor.cinza { color: var(--neutro-400); font-size: 20px; }
-.card .variacao { color: var(--cor-texto-secundario); }
-.hero-dois-meses { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.hero-dois-meses .mes-hero { color: rgba(255,255,255,0.7); }
-.card-hero .nota-hero { font-size: 12px; opacity: 0.8; margin-top: 8px; line-height: 1.4; }
-.card-hero .valor { font-size: 46px; }
+.mes, .mes-hero { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--cor-texto-terciario); margin-bottom: 4px; }
+.mes-espaco { margin-top: 12px; }
+.mes-hero { color: rgba(255,255,255,0.7); }
+.valor-var { font-family: 'TikTok Sans Condensed', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.2; }
+.valor-var.alta, .variacao.alta { color: var(--cor-alta); }
+.valor-var.baixa, .variacao.baixa { color: var(--cor-baixa); }
+.card .variacao { color: var(--cor-texto-secundario); font-size: 13px; }
+.card .valor.valor-texto { font-size: 22px; line-height: 1.2; }
+.tres-meses { display:grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 12px; align-items: end; margin: 4px 0 6px; }
+.valor-ant { font-family: 'TikTok Sans Condensed', sans-serif; font-weight: 800; font-size: 20px; color: var(--neutro-400); line-height: 1.1; }
+.card-hero .valor-ant { color: rgba(255,255,255,0.6); font-size: 26px; }
+.card-hero .tres-meses .valor { font-size: 40px; margin-bottom: 0; }
+.card .tres-meses { grid-template-columns: 1fr 1fr; }
+.card .tres-meses .col-nov { grid-column: 1 / -1; }
+@media (min-width: 641px) { .tabela-comparativa td:not(.txt):not(:first-child) { white-space: nowrap; } .tabela-interna td:not(:first-child) { white-space: normal !important; } }
+.card .tres-meses .valor { font-size: 24px; line-height: 1.1; color: var(--vinho-medio); }
+.card-hero .nota-hero { font-size: 12.5px; opacity: 0.85; margin-top: 12px; line-height: 1.4; }
 .bloco > .ressalva, .tabela-comparativa > .ressalva { font-size: 11.5px; color: var(--cor-asterisco); font-style: italic; line-height: 1.45; }
-.pendente-claro { font-style: italic; opacity: 0.85; }
-.tabela-comparativa td.andou { color: var(--cor-alta); font-weight: 700; }
-.tabela-comparativa td.atencao { color: var(--cor-baixa); font-weight: 700; }
+.card-contas { margin-bottom: 16px; }
+.texto { font-size: 13px; line-height: 1.6; color: var(--cor-texto-principal); }
+.tabela-comparativa { margin-bottom: 16px; }
+.tabela-comparativa.tabela-interna { padding: 6px 1px 3px; margin: 10px 0 0; overflow: visible; }
+.tabela-comparativa td.txt { font-size: 12px; color: var(--cor-texto-secundario); font-weight: 400; }
 .tabela-comparativa td.cinza-txt { color: var(--neutro-400); font-weight: 600; }
-.tabela-comparativa tr:last-child td.cinza-txt { font-weight: 600; }
-.tc-plano td { font-size: 12.5px; vertical-align: top; }
+.tabela-comparativa tr.nao-reg td { color: var(--neutro-400); }
+.leitura-bloco p.mt { margin-top: 12px; }
+.card-ganho .ganho-itens { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 6px 0 18px; }
+.card-ganho .ganho-rotulo { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; margin-bottom: 6px; }
+.card-ganho .ganho-valor { font-family: 'TikTok Sans Condensed', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1; }
+.card-ganho .ganho-tag { font-size: 12px; opacity: 0.8; margin-top: 6px; line-height: 1.4; }
+.card-ganho .frase { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.2); }
+.card-peca .titulo-peca a, .tabela-top10 a { color: var(--terracota-forte); }
+.card-peca .titulo-peca { word-break: break-word; }
 @media (max-width: 640px) {
-  .card-hero .valor { font-size: 32px; }
-  .hero-dois-meses { gap: 12px; }
-  .dois-meses .valor { font-size: 22px !important; }
-  .tc-conta th:nth-child(1), .tc-conta td:nth-child(1) { width: 16%; }
-  .tc-conta th:not(:first-child), .tc-conta td:not(:first-child) { width: 14%; }
-  .tc-3meses th:nth-child(1), .tc-3meses td:nth-child(1) { width: 16%; }
-  .tc-3meses th:not(:first-child), .tc-3meses td:not(:first-child) { width: 14%; }
-  .tc-conta th:nth-child(1), .tc-conta td:nth-child(1), .tc-3meses th:nth-child(1), .tc-3meses td:nth-child(1) { width: 22%; }
-  .tc-conta th:not(:first-child), .tc-conta td:not(:first-child), .tc-3meses th:not(:first-child), .tc-3meses td:not(:first-child) { width: 13%; }
-  .tc-ticket th:nth-child(1), .tc-ticket td:nth-child(1) { width: 34%; }
-  .tc-ticket th:not(:first-child), .tc-ticket td:not(:first-child) { width: 22%; }
-  .tc-plano th:nth-child(1), .tc-plano td:nth-child(1) { width: 28%; }
-  .tc-plano th:nth-child(5), .tc-plano td:nth-child(5) { width: 18%; }
-  .tc-plano td { font-size: 9.5px; }
+  .tres-meses { grid-template-columns: 1fr 1fr; }
+  .tres-meses .col-nov { grid-column: 1 / -1; }
+  .card-hero .tres-meses .valor { font-size: 30px; }
+  .card-ganho .ganho-itens { grid-template-columns: 1fr; gap: 16px; }
+  .card-ganho .ganho-valor { font-size: 26px; }
+  .tabela-comparativa td.txt { font-size: 12.5px; }
+  .tabela-comparativa td { gap: 14px; }
+  .tabela-comparativa td::before { max-width: 45%; }
+  .texto { font-size: 13.5px; }
+  .tabela-comparativa.tabela-interna { padding: 6px 1px 3px; }
 }
 </style>
 </head>
@@ -587,259 +644,215 @@ body {
   <div class="foto-cliente"><img src="data:image/jpeg;base64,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" alt="Dr. Koka"></div>
   <div class="faixa-cliente">
     <div class="cliente">Dr. Koka</div>
-    <div class="periodo">Fechamento de Setembro e Outubro de 2026 (01/09 a 31/10)</div>
+    <div class="periodo">Fechamento de Novembro de 2026 (01/11 a 30/11)</div>
   </div>
 </div>
 
-<!-- ======================= BLOCO 1 — MOVIMENTO DA CONTA ======================= -->
 <div class="bloco" id="bloco-1">
   <div class="bloco-titulo"><span class="tag-numero">1</span> Movimento da conta</div>
+
+  <p class="intro-bloco">Sem anúncio no mês: todo o alcance é orgânico.</p>
 
   <div class="grid-cards" style="grid-template-columns: repeat(2, 1fr);">
     <div class="card">
       <div class="rotulo">Alcance</div>
       <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">7.560</div><div class="variacao alta">↑ 13,9% sobre agosto</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">3.345</div><div class="variacao baixa">↓ 55,8% sobre setembro</div></div>
+        <div><div class="mes">Novembro</div><div class="valor">1.512</div></div>
+        <div><div class="mes">Sobre outubro</div><div class="valor-var baixa">↓ 54,8%</div></div>
       </div>
-      <div class="tagline">Pessoas diferentes que viram algo do perfil no mês.</div>
+      <div class="tagline">Pessoas diferentes que viram algo do perfil no mês</div>
     </div>
     <div class="card">
       <div class="rotulo">Visualizações</div>
       <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">17.574</div><div class="variacao baixa">↓ 27,7% sobre agosto</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">13.256</div><div class="variacao baixa">↓ 24,6% sobre setembro</div></div>
+        <div><div class="mes">Novembro</div><div class="valor">9.566</div></div>
+        <div><div class="mes">Sobre outubro</div><div class="valor-var baixa">↓ 27,8%</div></div>
       </div>
-      <div class="tagline">Vezes que o conteúdo apareceu na tela.</div>
+      <div class="tagline">Vezes que o conteúdo apareceu na tela</div>
     </div>
     <div class="card">
       <div class="rotulo">Interações</div>
       <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">963</div><div class="variacao baixa">↓ 33,8% sobre agosto</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">991</div><div class="variacao alta">↑ 2,9% sobre setembro</div></div>
+        <div><div class="mes">Novembro</div><div class="valor">598</div></div>
+        <div><div class="mes">Sobre outubro</div><div class="valor-var baixa">↓ 39,7%</div></div>
       </div>
-      <div class="tagline">Curtidas, comentários, compartilhamentos e salvamentos somados.</div>
+      <div class="tagline">Total de interações da conta no mês, como o Instagram conta</div>
     </div>
     <div class="card">
       <div class="rotulo">Visitas ao perfil</div>
       <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">287</div><div class="variacao baixa">↓ 40,9% sobre agosto</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">262</div><div class="variacao baixa">↓ 8,7% sobre setembro</div></div>
+        <div><div class="mes">Novembro</div><div class="valor">279</div></div>
+        <div><div class="mes">Sobre outubro</div><div class="valor-var alta">↑ 6,5%</div></div>
       </div>
-      <div class="tagline">Vezes que o perfil foi aberto.</div>
+      <div class="tagline">Vezes que o perfil foi aberto</div>
     </div>
   </div>
 
   <div class="grid-cards" style="grid-template-columns: repeat(2, 1fr);">
     <div class="card">
       <div class="rotulo">Cliques no link</div>
-      <div class="dois-meses">
-        <div><div class="mes">Cliques</div><div class="valor">26</div></div>
-        <div><div class="mes">Visualizações da página de links</div><div class="valor">41</div></div>
-      </div>
-      <div class="variacao">30/08 a 31/10</div>
-      <div class="tagline">Cliques no link da bio, que levam para fora do Instagram.</div>
+      <div class="mes">Novembro</div>
+      <div class="valor valor-texto">9 cliques · 18 visualizações da página de links</div>
+      <div class="mes mes-espaco">Comparação</div>
+      <div class="variacao">9 cliques em outubro, 17 em setembro</div>
+      <div class="tagline">Cliques no link da bio, que levam para fora do Instagram. 6 dos 9 foram no botão de agendar consulta pelo WhatsApp</div>
     </div>
     <div class="card">
       <div class="rotulo">Seguidores novos</div>
-      <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">72</div><div class="variacao baixa">↓ 40,0% sobre agosto</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">48</div><div class="variacao baixa">↓ 33,3% sobre setembro</div></div>
-      </div>
-      <div class="tagline">Contas que passaram a seguir o perfil.</div>
+      <div class="mes">Novembro</div>
+      <div class="valor">47</div>
+      <div class="mes mes-espaco">Comparação</div>
+      <div class="variacao baixa">↓ 2,1% (48 em outubro)</div>
+      <div class="tagline">Número do mês no painel de seguidores do Instagram</div>
     </div>
   </div>
 
-  <div class="tabela-comparativa tc-conta">
-    <div class="rotulo" style="font-weight:700; margin-bottom:4px;">Comparação dos meses anteriores</div>
-    <div class="tagline" style="font-size:11.5px; color:var(--cor-texto-terciario); margin-bottom:10px;">Série desde maio; todo o alcance é orgânico, sem anúncio em nenhum mês.</div>
+  <div class="tabela-comparativa">
+    <div class="rotulo" style="font-weight:700; margin-bottom:10px;">Comparação dos meses anteriores</div>
     <table>
       <thead>
-        <tr><th></th><th>Mai*</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Set</th><th>Out</th></tr>
+        <tr><th></th><th>Mai*</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Set</th><th>Out</th><th>Nov</th></tr>
       </thead>
       <tbody>
-        <tr><td>Alcance</td><td>1.225</td><td>13.786</td><td>6.177</td><td>6.636</td><td>7.560</td><td>3.345</td></tr>
-        <tr><td>Visualizações</td><td>5.628</td><td>44.257</td><td>22.900</td><td>24.313</td><td>17.574</td><td>13.256</td></tr>
-        <tr><td>Interações</td><td>259</td><td>2.701</td><td>1.555</td><td>1.454</td><td>963</td><td>991</td></tr>
-        <tr><td>Contas que interagiram</td><td>130</td><td>948</td><td>579</td><td>525</td><td>424</td><td>361</td></tr>
-        <tr><td>Visitas ao perfil</td><td>186</td><td>987</td><td>452</td><td>486</td><td>287</td><td>262</td></tr>
-        <tr><td>Seguidores novos</td><td>53</td><td>222</td><td>109</td><td>120</td><td>72</td><td>48</td></tr>
-        <tr><td>Peças publicadas</td><td>1</td><td>11</td><td>12</td><td>16</td><td>12</td><td>10</td></tr>
+        <tr><td>Alcance</td><td data-label="Mai*">1.225</td><td data-label="Jun">13.786</td><td data-label="Jul">6.177</td><td data-label="Ago">6.636</td><td data-label="Set">7.560</td><td data-label="Out">3.345</td><td data-label="Nov">1.512</td></tr>
+        <tr><td>Visualizações</td><td data-label="Mai*">5.628</td><td data-label="Jun">44.257</td><td data-label="Jul">22.900</td><td data-label="Ago">24.313</td><td data-label="Set">17.574</td><td data-label="Out">13.256</td><td data-label="Nov">9.566</td></tr>
+        <tr><td>Interações</td><td data-label="Mai*">259</td><td data-label="Jun">2.701</td><td data-label="Jul">1.555</td><td data-label="Ago">1.454</td><td data-label="Set">963</td><td data-label="Out">991</td><td data-label="Nov">598</td></tr>
+        <tr><td>Contas que interagiram</td><td data-label="Mai*">130</td><td data-label="Jun">948</td><td data-label="Jul">579</td><td data-label="Ago">525</td><td data-label="Set">424</td><td data-label="Out">361</td><td data-label="Nov">206</td></tr>
+        <tr><td>Visitas ao perfil</td><td data-label="Mai*">186</td><td data-label="Jun">987</td><td data-label="Jul">452</td><td data-label="Ago">486</td><td data-label="Set">287</td><td data-label="Out">262</td><td data-label="Nov">279</td></tr>
+        <tr><td>Seguidores novos</td><td data-label="Mai*">53</td><td data-label="Jun">222</td><td data-label="Jul">109</td><td data-label="Ago">120</td><td data-label="Set">72</td><td data-label="Out">48</td><td data-label="Nov">47</td></tr>
+        <tr><td>Peças publicadas no feed</td><td data-label="Mai*">1</td><td data-label="Jun">11</td><td data-label="Jul">12</td><td data-label="Ago">16</td><td data-label="Set">12</td><td data-label="Out">10</td><td data-label="Nov">10</td></tr>
       </tbody>
     </table>
-    <div class="ressalva" style="margin-top:10px;"><span class="asterisco">*</span> Maio é anterior ao primeiro conteúdo do Studio131 (03/06).</div>
-    <div class="tagline" style="font-size:11.5px; color:var(--cor-texto-terciario); margin-top:6px;">Contas que interagiram: contas diferentes que curtiram, comentaram, compartilharam ou salvaram algo no mês. Peças publicadas: posts no feed do mês, entre vídeos, carrosséis e fotos.</div>
+    <div class="ressalva" style="margin-top:10px;"><span class="asterisco">*</span> Maio é anterior ao primeiro conteúdo do Studio131 (03/06). Contas que interagiram: contas que o Instagram conta como tendo interagido com o perfil no mês.</div>
   </div>
 
   <div class="leitura-bloco">
-    <div class="rotulo">Leitura dos dois meses</div>
-    <p>Setembro teve o maior alcance desde junho, 7.560 pessoas, e outubro caiu para menos da metade. A diferença está em poucas peças. Deixando de lado a foto pessoal de aniversário de 07/10 (1.872 pessoas), que não é conteúdo do consultório, as quatro peças de maior alcance foram vídeos de setembro, cada um acima de 1.200 pessoas (04/09, 09/09, 18/09 e 07/09), e em outubro nenhuma passou de 700. As interações não acompanharam a queda (991 em outubro contra 963 em setembro), com destaque para o vídeo do Dia do Médico (18/10, 21 comentários) e a foto pessoal. Na série desde maio, junho é o pico de visitas ao perfil (987) e de seguidores novos (222), no mês em que o conteúdo do Studio131 entrou no ar (primeiro post em 03/06, 11 peças no mês, contra 1 em maio). As datas coincidem, o que não prova que uma coisa causou a outra. Depois de junho, visitas e seguidores novos ficaram num patamar mais baixo e caíram nos dois últimos meses: de 486 visitas e 120 seguidores novos em agosto para 287 e 72 em setembro e 262 e 48 em outubro. O caminho para voltar ao patamar de setembro está no Bloco 4: as peças que abriram com uma comparação, um teste ou um caso concreto nos primeiros segundos foram as de maior alcance.</p>
+    <div class="rotulo">Leitura do mês</div>
+    <p>Novembro teve o menor alcance desde maio, 1.512 pessoas, com o mesmo número de peças de outubro (10). A queda vem desde setembro: 7.560 pessoas em setembro, 3.345 em outubro e 1.512 em novembro. Só nos vídeos, o alcance do mês passou de 1.758 pessoas em outubro para 932 em novembro. O que segurou outubro acima dessa linha foi a foto pessoal de aniversário de 07/10, que alcançou sozinha 1.872 pessoas; novembro não teve peça desse tipo, e o alcance de fotos no feed foi de 1.917 para 148 pessoas. O mesmo vale para os comentários, que caíram de 51 para 8: 44 dos 51 de outubro vieram de duas peças, a foto de aniversário e o vídeo do Dia do Médico (18/10). Fora delas, outubro teve 7 comentários e novembro, 8.</p>
+    <p class="mt">Por vídeo, a média foi de 269 pessoas, contra 440 em outubro, com os mesmos 8 vídeos em cada mês. Quem chegou ficou o mesmo tempo (11 a 12 segundos em média, nos dois meses) e curtiu mais (13 curtidas a cada 100 pessoas alcançadas, contra 9 em outubro). O vídeo de maior alcance do mês foi de 2.627 pessoas em setembro, 672 em outubro e 338 em novembro. Por que os vídeos estão chegando a menos gente, não sabemos com o dado que temos; o Bloco 4 traz o que testar.</p>
+    <p class="mt">As visitas ao perfil subiram (279, contra 262) mesmo com o alcance caindo, e o dia que mais pesou foi 07/11: três stories publicados nesse dia foram os mais vistos do mês (801, 753 e 705 visualizações) e 46 das 279 visitas aconteceram nele. Sem esse dia, as visitas ficariam em 233. Os stories, no total, foram mais vistos (4.281 visualizações, contra 3.064) por um número um pouco menor de pessoas (844, contra 956). Os seguidores novos ficaram no patamar de outubro (47 e 48), e os cliques no link se repetiram (9 e 9).</p>
   </div>
 </div>
 
-<!-- ======================= BLOCO 2 — COMERCIAL ======================= -->
 <div class="bloco" id="bloco-2">
   <div class="bloco-titulo"><span class="tag-numero">2</span> Comercial</div>
 
   <div class="card-hero">
     <div class="rotulo">Faturamento</div>
-    <div class="hero-dois-meses">
-      <div>
-        <div class="mes-hero">Setembro</div>
-        <div class="valor">R$54.100</div>
-      </div>
-      <div>
-        <div class="mes-hero">Outubro</div>
-        <div class="valor">R$58.350</div>
-      </div>
+    <div class="tres-meses">
+      <div><div class="mes-hero">Setembro</div><div class="valor-ant">R$54.100</div></div>
+      <div><div class="mes-hero">Outubro</div><div class="valor-ant">R$58.350</div></div>
+      <div class="col-nov"><div class="mes-hero">Novembro</div><div class="valor"><strong>R$53.950 a R$54.650</strong></div></div>
     </div>
-    <div class="nota-hero">R$112.450 nos dois meses · Valor recebido no consultório, pela data do pagamento.</div>
+    <div class="nota-hero">Valor recebido no consultório, pela data do pagamento*</div>
   </div>
-  <div class="ressalva" style="margin: 4px 0 14px;"><span class="asterisco">*</span> Inclui R$700 de 7 consultas marcadas como fechadas no CRM sem o pagamento lançado (R$400 em setembro, R$300 em outubro).</div>
 
-  <div class="grid-cards" style="grid-template-columns: repeat(2, 1fr);">
+  <div class="grid-cards">
     <div class="card">
       <div class="rotulo">Retorno sobre a mensalidade</div>
-      <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">18,03x</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">19,45x</div></div>
+      <div class="tres-meses">
+        <div><div class="mes">Setembro</div><div class="valor-ant">18,03x</div></div>
+        <div><div class="mes">Outubro</div><div class="valor-ant">19,45x</div></div>
+        <div class="col-nov"><div class="mes">Novembro</div><div class="valor"><strong>17,98x a 18,22x</strong></div></div>
       </div>
-      <div class="tagline">Para cada R$1 pago ao Studio131, quanto entrou no consultório no mês.</div>
-      <div class="ressalva"><span class="asterisco">*</span> Faturamento do mês ÷ R$3.000. Sem anúncio pago no período.</div>
+      <div class="tagline">Para cada R$1 pago ao Studio131, quanto entrou no consultório no mês (faturamento ÷ R$3.000; sem anúncio pago)</div>
     </div>
     <div class="card">
-      <div class="rotulo">Procedimentos vendidos</div>
-      <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">7</div><div class="variacao">R$28.600</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">7</div><div class="variacao">R$37.650</div></div>
+      <div class="rotulo">Atendimentos</div>
+      <div class="tres-meses">
+        <div><div class="mes">Setembro</div><div class="valor-ant">222</div></div>
+        <div><div class="mes">Outubro</div><div class="valor-ant">189</div></div>
+        <div class="col-nov"><div class="mes">Novembro</div><div class="valor"><strong>180 a 187</strong></div></div>
       </div>
-      <div class="variacao">14 (R$66.250) nos dois meses</div>
-      <div class="tagline">Combos, infiltrações e cirurgias.</div>
-      <div class="ressalva"><span class="asterisco">*</span> Em cada mês, 4 combos, 2 infiltrações e 1 cirurgia. Um combo lançado a R$100 (23/09) foi contado como consulta.</div>
-    </div>
-    <div class="card">
-      <div class="rotulo">Custo por procedimento vendido</div>
-      <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">R$428,57</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">R$428,57</div></div>
-      </div>
-      <div class="tagline">Mensalidade do mês dividida pelos procedimentos fechados no mês.</div>
-    </div>
-    <div class="card">
-      <div class="rotulo">Ticket de procedimento</div>
-      <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">R$4.086</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">R$5.379</div></div>
-      </div>
-      <div class="tagline">Valor médio de cada procedimento.</div>
-      <div class="ressalva"><span class="asterisco">*</span> Outubro tem um combo de R$12.100; sem ele, a média do mês fica em R$4.258.</div>
-    </div>
-    <div class="card">
-      <div class="rotulo">Pessoas atendidas</div>
-      <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">212</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">184</div></div>
-      </div>
-      <div class="tagline">Pessoas diferentes com consulta ou procedimento no mês.</div>
-      <div class="ressalva"><span class="asterisco">*</span> Em setembro, 212 pessoas somaram 222 atendimentos, porque algumas voltaram no mesmo mês, e 218 deles têm pagamento lançado, que são os da origem abaixo (em outubro, 184 pessoas, 189 atendimentos e 186 com pagamento).</div>
+      <div class="tagline">Consultas e procedimentos lançados no mês</div>
     </div>
     <div class="card">
       <div class="rotulo">Ticket médio por atendimento</div>
-      <div class="dois-meses">
-        <div><div class="mes">Setembro</div><div class="valor">R$244</div></div>
-        <div><div class="mes">Outubro</div><div class="valor">R$309</div></div>
+      <div class="tres-meses">
+        <div><div class="mes">Setembro</div><div class="valor-ant">R$244</div></div>
+        <div><div class="mes">Outubro</div><div class="valor-ant">R$309</div></div>
+        <div class="col-nov"><div class="mes">Novembro</div><div class="valor"><strong>R$292 a R$300</strong></div></div>
       </div>
-      <div class="tagline">Faturamento do mês dividido pelo número de atendimentos do mês.</div>
+      <div class="tagline">Faturamento do mês dividido pelo número de atendimentos</div>
     </div>
   </div>
+  <div class="ressalva" style="margin: 0 0 16px;"><span class="asterisco">*</span> Os três meses incluem consultas marcadas como fechadas no CRM sem o pagamento lançado: R$400 em setembro, R$300 em outubro e, em novembro, R$100 ou R$800, conforme a conta abaixo.</div>
 
-  <div class="tabela-comparativa" style="margin-bottom:16px;">
-    <div class="card" style="box-shadow:none; padding:0;">
-      <div class="rotulo" style="font-weight:700; margin-bottom:4px;">Origem · Setembro</div>
-      <div class="tagline" style="font-size:11.5px; color:var(--cor-texto-terciario);">218 atendimentos e R$53.700 com pagamento lançado</div>
-      <div class="rotulo" style="margin:12px 0 0;">Por atendimentos</div>
-      <div class="barra-categorica">
-        <div class="seg" style="width:65.6%; background:var(--categoria-2);" title="Indicação 65,6%"></div>
-        <div class="seg" style="width:32.1%; background:var(--categoria-4);" title="Ação interna 32,1%"></div>
-        <div class="seg" style="width:2.3%; background:var(--cor-nao-registrado);" title="Origem não registrada 2,3%"></div>
-      </div>
-      <div class="legenda-categorica">
-        <div class="item"><span class="dot" style="background:var(--categoria-2);"></span>Indicação: 143 (65,6%)</div>
-        <div class="item"><span class="dot" style="background:var(--categoria-4);"></span>Ação interna (base de pacientes): 70 (32,1%)</div>
-        <div class="item"><span class="dot" style="background:var(--cor-nao-registrado);"></span>Origem não registrada: 5 (2,3%)</div>
-      </div>
-      <div class="rotulo" style="margin:14px 0 0;">Por faturamento</div>
-      <div class="barra-categorica">
-        <div class="seg" style="width:44.8%; background:var(--categoria-2);" title="Indicação 44,8%"></div>
-        <div class="seg" style="width:44.2%; background:var(--categoria-4);" title="Ação interna 44,2%"></div>
-        <div class="seg" style="width:11.0%; background:var(--cor-nao-registrado);" title="Origem não registrada 11,0%"></div>
-      </div>
-      <div class="legenda-categorica">
-        <div class="item"><span class="dot" style="background:var(--categoria-2);"></span>Indicação: R$24.050 (44,8%)</div>
-        <div class="item"><span class="dot" style="background:var(--categoria-4);"></span>Ação interna (base de pacientes): R$23.750 (44,2%)</div>
-        <div class="item"><span class="dot" style="background:var(--cor-nao-registrado);"></span>Origem não registrada: R$5.900 (11,0%)</div>
-      </div>
-
-      <div class="rotulo" style="font-weight:700; margin:24px 0 4px;">Origem · Outubro</div>
-      <div class="tagline" style="font-size:11.5px; color:var(--cor-texto-terciario);">186 atendimentos e R$58.050 com pagamento lançado</div>
-      <div class="rotulo" style="margin:12px 0 0;">Por atendimentos</div>
-      <div class="barra-categorica">
-        <div class="seg" style="width:50.5%; background:var(--categoria-2);" title="Indicação 50,5%"></div>
-        <div class="seg" style="width:47.8%; background:var(--categoria-4);" title="Ação interna 47,8%"></div>
-        <div class="seg" style="width:1.6%; background:var(--cor-nao-registrado);" title="Origem não registrada 1,6%"></div>
-      </div>
-      <div class="legenda-categorica">
-        <div class="item"><span class="dot" style="background:var(--categoria-2);"></span>Indicação: 94 (50,5%)</div>
-        <div class="item"><span class="dot" style="background:var(--categoria-4);"></span>Ação interna (base de pacientes): 89 (47,8%)</div>
-        <div class="item"><span class="dot" style="background:var(--cor-nao-registrado);"></span>Origem não registrada: 3 (1,6%)</div>
-      </div>
-      <div class="rotulo" style="margin:14px 0 0;">Por faturamento</div>
-      <div class="barra-categorica">
-        <div class="seg" style="width:38.6%; background:var(--categoria-2);" title="Indicação 38,6%"></div>
-        <div class="seg" style="width:60.9%; background:var(--categoria-4);" title="Ação interna 60,9%"></div>
-        <div class="seg" style="width:0.5%; background:var(--cor-nao-registrado);" title="Origem não registrada 0,5%"></div>
-      </div>
-      <div class="legenda-categorica">
-        <div class="item"><span class="dot" style="background:var(--categoria-2);"></span>Indicação: R$22.400 (38,6%)</div>
-        <div class="item"><span class="dot" style="background:var(--categoria-4);"></span>Ação interna (base de pacientes): R$35.350 (60,9%)</div>
-        <div class="item"><span class="dot" style="background:var(--cor-nao-registrado);"></span>Origem não registrada: R$300 (0,5%)</div>
-      </div>
-      <div class="ressalva" style="margin-top:14px;"><span class="asterisco">*</span> Sobre os atendimentos com pagamento lançado, pela data do pagamento. As 7 consultas sem pagamento lançado (R$700) ficam fora porque não têm origem registrada. Ainda não existe a origem Instagram no CRM (ver Próximos passos).</div>
+  <div class="card card-contas">
+    <div class="rotulo" style="font-weight:700; margin-bottom:8px;">Novembro em duas contas, para confirmar com o senhor</div>
+    <p class="texto">Alguns registros do CRM de novembro podem ser lidos de dois jeitos, e o número do mês depende deles. Lisa Flores de Souza e Luisa Flores de Souza têm consulta de R$100 no mesmo dia (06/11), com telefones que diferem em um dígito: podem ser a mesma paciente. Cleusa Aparecida Fernandes Silva tem quatro consultas iguais de R$100 em 18/11, sem pagamento lançado: podem ser uma consulta repetida no sistema ou quatro consultas. Waldisney Sestito Junior tem três consultas de R$100 em 13/11 e Michel Fouad Kharlakian, duas em 23/11; em cada um, só uma tem o pagamento lançado. As outras três (duas de Waldisney, uma de Michel) podem ser lançamento repetido ou consultas a mais.</p>
+    <div class="tabela-comparativa tabela-interna">
+      <table>
+        <thead>
+          <tr><th></th><th>Conta menor</th><th>Conta maior</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>O que considera</td><td data-label="Conta menor">Lisa e Luisa são a mesma paciente; Cleusa teve 1 consulta; Waldisney e Michel, 1 cada</td><td data-label="Conta maior">Lisa e Luisa são pacientes diferentes; Cleusa teve 4 consultas; Waldisney, 3, e Michel, 2</td></tr>
+          <tr><td>Faturamento</td><td data-label="Conta menor">R$53.950</td><td data-label="Conta maior">R$54.650</td></tr>
+          <tr><td>Retorno sobre a mensalidade</td><td data-label="Conta menor">17,98x</td><td data-label="Conta maior">18,22x</td></tr>
+          <tr><td>Atendimentos</td><td data-label="Conta menor">180</td><td data-label="Conta maior">187</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p class="texto" style="font-weight:600; margin-top:10px;">Com a sua resposta, o relatório passa a ter um número só.</p>
   </div>
 
-  <div class="tabela-comparativa tc-3meses">
+  <div class="tabela-comparativa">
+    <div class="rotulo" style="font-weight:700; margin-bottom:10px;">Procedimentos vendidos</div>
+    <table>
+      <thead>
+        <tr><th></th><th>Setembro</th><th>Outubro</th><th>Novembro</th><th>O que soma</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Procedimentos</td><td data-label="Setembro">7 · R$28.600</td><td data-label="Outubro">7 · R$37.650</td><td data-label="Novembro"><strong>7 · R$29.550</strong></td><td data-label="O que soma" class="txt">Combos, infiltrações e cirurgias, pelo tipo lançado no CRM</td></tr>
+        <tr><td>Custo por procedimento vendido</td><td data-label="Setembro">R$428,57</td><td data-label="Outubro">R$428,57</td><td data-label="Novembro"><strong>R$428,57</strong></td><td data-label="O que soma" class="txt">Mensalidade do mês dividida pelos procedimentos do mês</td></tr>
+        <tr><td>Ticket de procedimento</td><td data-label="Setembro">R$4.086</td><td data-label="Outubro">R$5.379</td><td data-label="Novembro"><strong>R$4.221</strong></td><td data-label="O que soma" class="txt">Valor médio de cada procedimento</td></tr>
+        <tr><td>Ondas de choque (à parte)</td><td data-label="Setembro" class="cinza-txt">sem tipo no CRM</td><td data-label="Outubro" class="cinza-txt">sem tipo no CRM</td><td data-label="Novembro"><strong>2 · R$4.500</strong></td><td data-label="O que soma" class="txt">Sessões lançadas com o tipo novo "Ondas de choque"</td></tr>
+        <tr><td>Tudo somado</td><td data-label="Setembro" class="cinza-txt">não comparável</td><td data-label="Outubro" class="cinza-txt">não comparável</td><td data-label="Novembro"><strong>9 · R$34.050</strong></td><td data-label="O que soma" class="txt">As 7 acima mais as 2 ondas de choque; custo de R$333,33 por venda</td></tr>
+      </tbody>
+    </table>
+    <p class="texto" style="margin-top:12px;">Novembro, na linha principal: 3 combos (R$11.200), 3 infiltrações (R$6.000) e 1 cirurgia (R$12.350). As 3 infiltrações de novembro são aplicações de medicação para osteoporose (Prolia ou Densis), como o CRM descreve, e um dos combos, de R$700, é consulta com infiltração de corticoide. Setembro e outubro também tinham medicação lançada desse jeito, então a linha principal compara os três meses pelo mesmo critério. A linha "tudo somado" só existe a partir de novembro, quando as ondas de choque passaram a ter tipo próprio no CRM; antes disso elas não aparecem separadas, e por isso não há comparação para trás.</p>
+  </div>
+
+  <div class="tabela-comparativa">
+    <div class="rotulo" style="font-weight:700; margin-bottom:4px;">Origem · Novembro</div>
+    <div class="tagline" style="font-size:11.5px; color:var(--cor-texto-terciario); margin-bottom:10px;">(conta menor: 180 atendimentos, R$53.950 · conta maior: 187 atendimentos, R$54.650)</div>
+    <table>
+      <thead>
+        <tr><th>Origem</th><th>Atendimentos (menor · maior)</th><th>Faturamento (menor · maior)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Indicação</td><td data-label="Atendimentos (menor · maior)">100 (55,6%) · 101 (54,0%)</td><td data-label="Faturamento (menor · maior)">R$27.900 (51,7%) · R$28.000 (51,2%)</td></tr>
+        <tr><td>Ação interna (pode ser lida como convênio)</td><td data-label="Atendimentos (menor · maior)">80 (44,4%) · 86 (46,0%)</td><td data-label="Faturamento (menor · maior)">R$26.050 (48,3%) · R$26.650 (48,8%)</td></tr>
+        <tr class="nao-reg"><td>Origem não registrada</td><td data-label="Atendimentos (menor · maior)">0</td><td data-label="Faturamento (menor · maior)">R$0</td></tr>
+      </tbody>
+    </table>
+    <p class="texto" style="margin-top:12px;">Em outubro (189 atendimentos, R$58.350): indicação 96 atendimentos (50,8%) e R$22.600 (38,7%); ação interna 90 (47,6%) e R$35.450 (60,8%); origem não registrada 3 (1,6%) e R$300 (0,5%). Nos registros de novembro, a origem é indicação ou ação interna. Nenhum registro de setembro a novembro aponta o Instagram.</p>
+  </div>
+
+  <div class="tabela-comparativa">
     <div class="rotulo" style="font-weight:700; margin-bottom:10px;">Comparação dos meses anteriores</div>
     <table>
       <thead>
-        <tr><th></th><th>Mai</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Set</th><th>Out</th></tr>
+        <tr><th></th><th>Mai*</th><th>Jun*</th><th>Jul*</th><th>Ago*</th><th>Set</th><th>Out</th><th>Nov</th></tr>
       </thead>
       <tbody>
-        <tr><td>Faturamento</td><td>R$30.199</td><td>R$32.700</td><td>R$49.050</td><td>R$58.000</td><td>R$54.100</td><td>R$58.350</td></tr>
-        <tr><td>Atendimentos</td><td>37</td><td>37</td><td>133</td><td>150</td><td>222</td><td>189</td></tr>
-        <tr><td>Ticket médio por atendimento</td><td>R$816</td><td>R$884</td><td>R$369</td><td>R$387</td><td>R$244</td><td>R$309</td></tr>
-        <tr><td>Combos fechados</td><td>2</td><td>1</td><td>7</td><td>5</td><td>4</td><td>4</td></tr>
-        <tr><td>Retorno sobre a mensalidade</td><td>10,07x</td><td>10,90x</td><td>16,35x</td><td>19,33x</td><td>18,03x</td><td>19,45x</td></tr>
+        <tr><td>Faturamento</td><td data-label="Mai*">R$30.199</td><td data-label="Jun*">R$32.700</td><td data-label="Jul*">R$49.050</td><td data-label="Ago*">R$58.000</td><td data-label="Set">R$54.100</td><td data-label="Out">R$58.350</td><td data-label="Nov">R$53.950 a R$54.650</td></tr>
+        <tr><td>Atendimentos</td><td data-label="Mai*">37</td><td data-label="Jun*">37</td><td data-label="Jul*">133</td><td data-label="Ago*">150</td><td data-label="Set">222</td><td data-label="Out">189</td><td data-label="Nov">180 a 187</td></tr>
+        <tr><td>Ticket médio por atendimento</td><td data-label="Mai*">R$816</td><td data-label="Jun*">R$884</td><td data-label="Jul*">R$369</td><td data-label="Ago*">R$387</td><td data-label="Set">R$244</td><td data-label="Out">R$309</td><td data-label="Nov">R$292 a R$300</td></tr>
+        <tr><td>Combos fechados</td><td data-label="Mai*">2</td><td data-label="Jun*">1</td><td data-label="Jul*">7</td><td data-label="Ago*">5</td><td data-label="Set">4</td><td data-label="Out">4</td><td data-label="Nov">3</td></tr>
+        <tr><td>Retorno sobre a mensalidade</td><td data-label="Mai*">10,07x</td><td data-label="Jun*">10,90x</td><td data-label="Jul*">16,35x</td><td data-label="Ago*">19,33x</td><td data-label="Set">18,03x</td><td data-label="Out">19,45x</td><td data-label="Nov">17,98x a 18,22x</td></tr>
       </tbody>
     </table>
-    <div class="tagline" style="font-size:11.5px; color:var(--cor-texto-terciario); margin-top:10px;">Combos fechados: tratamentos vendidos em pacote no mês.</div>
-  </div>
-
-  <div class="card" style="margin: 16px 0;">
-    <div class="rotulo">Propostas abertas em 31/10</div>
-    <div class="valor">R$14.500</div>
-    <div class="variacao">em 3 propostas</div>
-    <div class="tagline">Protocolos já propostos ao paciente que ainda esperam a decisão dele.</div>
-    <div class="ressalva">Dois protocolos de R$5.500, ombro e joelho, de pacientes com entrada em 06/10, e uma proposta de R$3.500 aberta desde maio. Em 04/11 entrou mais uma proposta de R$6.500.</div>
+    <div class="ressalva" style="margin-top:10px;"><span class="asterisco">*</span> De maio a agosto, os números não somam as consultas marcadas como fechadas no CRM sem o pagamento lançado, que só passaram a entrar a partir de setembro. Agosto está pela data do pagamento.</div>
   </div>
 
   <div class="leitura-bloco">
-    <div class="rotulo">Leitura dos dois meses</div>
-    <p>O consultório manteve o faturamento no patamar de agosto (R$58.000): R$54.100 em setembro, com 212 pessoas atendidas, e R$58.350 em outubro, com 184. A consulta de convênio responde pelo volume (203 das 215 consultas de setembro e 174 das 182 de outubro foram de R$100), e o dinheiro está no procedimento: em setembro, 7 vendas somaram R$28.600, 52,9% do faturamento do mês; em outubro, 7 vendas somaram R$37.650, 64,5% do mês. Nos dois meses, cada procedimento custou R$428,57 de mensalidade. Por origem, outubro pesou mais na base de pacientes: a ação interna passou de 44,2% do valor com pagamento lançado em setembro para 60,9% em outubro. O procedimento de outubro saiu mais caro que o de setembro, com média de R$5.379 contra R$4.086, puxada por um combo de R$12.100 e por uma cirurgia de R$6.400. O número de combos ficou em 4 por mês, abaixo dos 7 de julho e dos 5 de agosto. Contando por negócio no CRM, nenhum procedimento, nem de setembro nem de outubro, foi fechado depois do dia da consulta. Contando por pessoa, dois pacientes fecharam o procedimento numa visita seguinte: um combo em outubro depois de uma consulta em setembro, e um combo depois de uma infiltração feita dez dias antes. Suspeitamos que a cadência de retorno de 30 dias que a Amanda começou em 13/10 ajude a fazer esse retorno virar rotina; os dois protocolos de R$5.500 em aberto, de pacientes com entrada em 06/10, são o primeiro teste dela, com o retorno marcado no CRM para novembro.</p>
+    <div class="rotulo">Leitura do mês</div>
+    <p>O consultório fechou novembro entre R$53.950 e R$54.650, conforme a conta acima, perto de setembro (R$54.100), com retorno de 17,98 a 18,22 vezes a mensalidade. Foram de 180 a 187 atendimentos, de 171 a 178 deles consultas, das quais de 162 a 169 de R$100: a consulta segue dando o volume, e o procedimento segue dando o dinheiro. Os 7 procedimentos do mês somaram R$29.550, de 54,1% a 54,8% do faturamento, no mesmo número de setembro e outubro, então o custo de cada um ficou de novo em R$428,57. O que mudou foi o tamanho de cada venda: a cirurgia de R$12.350 é a maior venda do mês, os combos caíram de 4 para 3 e três das sete vendas são medicação para osteoporose, de R$1.850 a R$2.100 cada, o que deixou o ticket de procedimento em R$4.221, contra R$5.379 em outubro. As duas sessões de ondas de choque somam mais R$4.500; com elas, o que não é consulta chega a 62,3% a 63,1% do faturamento do mês. Pela origem, a indicação voltou a responder pela maior parte do valor (51,2% a 51,7%, contra 38,7% em outubro).</p>
   </div>
 </div>
 
-<!-- ======================= BLOCO 3 — GANHO A COMEMORAR ======================= -->
 <div class="bloco" id="bloco-3">
   <div class="bloco-titulo"><span class="tag-numero">3</span> Ganho a comemorar</div>
   <div class="card-ganho-wrap">
@@ -854,274 +867,200 @@ body {
       </svg>
     </div>
     <div class="card-ganho">
-      <div class="selo">Retorno acima de 18x por três meses seguidos</div>
-      <p class="frase" style="font-family:'TikTok Sans Condensed', sans-serif; font-weight:800; font-size:26px;">19,33x em agosto, 18,03x em setembro, 19,45x em outubro</p>
-      <p class="frase" style="font-size:14px; opacity:.85; margin-top:10px;">Mesma mensalidade de R$3.000, sem nenhum real em anúncio.</p>
+      <div class="selo">Agosto a novembro</div>
+      <div class="ganho-itens">
+        <div>
+          <div class="ganho-rotulo">Faturamento por mês</div>
+          <div class="ganho-valor">R$53.950 a R$58.350</div>
+          <div class="ganho-tag">Faixa em que ficou o faturamento de cada um dos quatro meses, nas duas contas de novembro</div>
+        </div>
+        <div>
+          <div class="ganho-rotulo">Retorno sobre a mensalidade</div>
+          <div class="ganho-valor">17,98x a 19,45x</div>
+          <div class="ganho-tag">Faturamento do mês ÷ R$3.000, sem anúncio pago</div>
+        </div>
+      </div>
+      <p class="frase">De agosto a novembro, o consultório faturou entre R$53.950 e R$58.350 por mês, de 17,98 a 19,45 vezes a mensalidade, sem anúncio pago.</p>
     </div>
-  </div>
-  <div class="leitura-bloco" style="margin-top:14px;">
-    <div class="rotulo">Leitura</div>
-    <p>Com o mesmo investimento de R$3.000 por mês e sem anúncio pago, o consultório fechou agosto, setembro e outubro acima de 18x cada um. Em palavras simples: para cada R$1 que o consultório investe no Studio131, entraram cerca de R$18 a R$19 em faturamento, mês após mês, de agosto a outubro. O número compara o que entrou com o que foi investido; quanto desse faturamento passou pelo Instagram, o CRM ainda não permite saber.</p>
   </div>
 </div>
 
-<!-- ======================= BLOCO 4 — CONTEÚDO ======================= -->
 <div class="bloco" id="bloco-4">
   <div class="bloco-titulo"><span class="tag-numero">4</span> Conteúdo</div>
 
   <div class="tabela-top10">
-    <div class="rotulo" style="font-weight:700; margin-bottom:6px;">As 10 melhores peças do período</div>
-    <div class="tagline" style="margin-bottom:12px;">Setembro: 8 das 10, de 12 peças publicadas no mês. Outubro: 2 das 10, de 10 peças publicadas no mês.</div>
+    <div class="rotulo" style="font-weight:700; margin-bottom:6px;">As 10 peças do mês</div>
+    <div class="tagline" style="margin-bottom:12px;">Novembro: 10 peças publicadas no feed, 8 vídeos e 2 carrosséis.</div>
     <table>
       <thead>
         <tr><th>Data</th><th>Formato</th><th>Link</th><th>Alcance (pessoas)</th><th>Intenção (percentil dentro do formato)</th></tr>
       </thead>
       <tbody>
-        <tr><td>09/09</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/DdEesZ3ETwx/" target="_blank">instagram.com/reel/DdEesZ3ETwx</a></td><td>2.354</td><td>71,8</td></tr>
-        <tr><td>07/09</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/Dc-9HR8gUbS/" target="_blank">instagram.com/reel/Dc-9HR8gUbS</a></td><td>1.218</td><td>77,6</td></tr>
-        <tr><td>04/09</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/Dc3m1BqFKdj/" target="_blank">instagram.com/reel/Dc3m1BqFKdj</a></td><td>2.627</td><td>51,8</td></tr>
-        <tr><td>18/09</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/DdbR1ThieKu/" target="_blank">instagram.com/reel/DdbR1ThieKu</a></td><td>1.704</td><td>51,8</td></tr>
-        <tr><td>21/09</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/DdjATkqj4W4/" target="_blank">instagram.com/reel/DdjATkqj4W4</a></td><td>640</td><td>65,3</td></tr>
-        <tr><td>16/10</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/DejYKXECBzD/" target="_blank">instagram.com/reel/DejYKXECBzD</a></td><td>672</td><td>58,8</td></tr>
-        <tr><td>02/09</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/DcyFLE9CSDc/" target="_blank">instagram.com/reel/DcyFLE9CSDc</a></td><td>557</td><td>64,7</td></tr>
-        <tr><td>26/10</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/De9IF26Dh0j/" target="_blank">instagram.com/reel/De9IF26Dh0j</a></td><td>551</td><td>61,5</td></tr>
-        <tr><td>19/09</td><td>carrossel</td><td><a href="https://www.instagram.com/p/DdeQmvSkXqi/" target="_blank">instagram.com/p/DdeQmvSkXqi</a></td><td>538</td><td>60,0*</td></tr>
-        <tr><td>16/09</td><td>vídeo</td><td><a href="https://www.instagram.com/reel/DdWITh3jRqh/" target="_blank">instagram.com/reel/DdWITh3jRqh</a></td><td>449</td><td>57,9</td></tr>
+        <tr><td>20/11</td><td>vídeo</td><td data-label="Link"><a href="https://www.instagram.com/reel/Df9gSjuDrWk/" target="_blank">instagram.com/reel/Df9gSjuDrWk</a></td><td data-label="Alcance (pessoas)">338</td><td data-label="Intenção (percentil dentro do formato)">51,2</td></tr>
+        <tr><td>27/11</td><td>carrossel</td><td data-label="Link"><a href="https://www.instagram.com/p/DgPhc7UsrX8/" target="_blank">instagram.com/p/DgPhc7UsrX8</a></td><td data-label="Alcance (pessoas)">321</td><td data-label="Intenção (percentil dentro do formato)">55,0*</td></tr>
+        <tr><td>25/11</td><td>vídeo</td><td data-label="Link"><a href="https://www.instagram.com/reel/DgKY7GYDOyv/" target="_blank">instagram.com/reel/DgKY7GYDOyv</a></td><td data-label="Alcance (pessoas)">293</td><td data-label="Intenção (percentil dentro do formato)">66,2</td></tr>
+        <tr><td>04/11</td><td>vídeo</td><td data-label="Link"><a href="https://www.instagram.com/reel/DfUXQgoiS6H/" target="_blank">instagram.com/reel/DfUXQgoiS6H</a></td><td data-label="Alcance (pessoas)">317</td><td data-label="Intenção (percentil dentro do formato)">36,2</td></tr>
+        <tr><td>30/11</td><td>vídeo</td><td data-label="Link"><a href="https://www.instagram.com/reel/DgXP3eeEUnn/" target="_blank">instagram.com/reel/DgXP3eeEUnn</a></td><td data-label="Alcance (pessoas)">231</td><td data-label="Intenção (percentil dentro do formato)">81,2</td></tr>
+        <tr><td>16/11</td><td>vídeo</td><td data-label="Link"><a href="https://www.instagram.com/reel/DfzM1pmkbn7/" target="_blank">instagram.com/reel/DfzM1pmkbn7</a></td><td data-label="Alcance (pessoas)">277</td><td data-label="Intenção (percentil dentro do formato)">41,2</td></tr>
+        <tr><td>09/11</td><td>vídeo</td><td data-label="Link"><a href="https://www.instagram.com/reel/DfhLOIQDPOO/" target="_blank">instagram.com/reel/DfhLOIQDPOO</a></td><td data-label="Alcance (pessoas)">248</td><td data-label="Intenção (percentil dentro do formato)">38,8</td></tr>
+        <tr><td>11/11</td><td>vídeo</td><td data-label="Link"><a href="https://www.instagram.com/reel/DfmUxhvF9pZ/" target="_blank">instagram.com/reel/DfmUxhvF9pZ</a></td><td data-label="Alcance (pessoas)">244</td><td data-label="Intenção (percentil dentro do formato)">33,8</td></tr>
+        <tr><td>18/11</td><td>vídeo</td><td data-label="Link"><a href="https://www.instagram.com/reel/Df4Woj3GTju/" target="_blank">instagram.com/reel/Df4Woj3GTju</a></td><td data-label="Alcance (pessoas)">202</td><td data-label="Intenção (percentil dentro do formato)">51,2</td></tr>
+        <tr><td>23/11</td><td>carrossel</td><td data-label="Link"><a href="https://www.instagram.com/p/DgFOQzmREKo/" target="_blank">instagram.com/p/DgFOQzmREKo</a></td><td data-label="Alcance (pessoas)">202</td><td data-label="Intenção (percentil dentro do formato)">45,0*</td></tr>
       </tbody>
     </table>
-    <div class="tagline" style="margin-top:10px;">Alcance mostra quantas pessoas viram; intenção mostra o quanto quem viu agiu (compartilhou, salvou, comentou, curtiu), comparando cada vídeo com os outros vídeos e cada carrossel com os outros carrosséis. A ordem combina as duas colunas. Peças publicadas no fim de outubro ainda estavam juntando resultado quando os dados foram tirados. *No carrossel a comparação é provisória: foram só três no período.</div>
+    <div class="tagline" style="margin-top:10px;">Alcance mostra quantas pessoas viram; intenção mostra o quanto quem viu agiu (compartilhou, salvou, comentou, curtiu), comparando cada vídeo com os outros vídeos e cada carrossel com o outro carrossel. A ordem combina as duas colunas. A distância entre a primeira e a última peça é pequena (de 202 a 338 pessoas), e um compartilhamento a mais muda a posição de uma peça. As peças de 27/11 e 30/11 tinham 11 e 8 dias no ar quando os dados foram tirados e ainda podiam crescer. *No carrossel a comparação é provisória: foram só dois no mês.</div>
   </div>
 
   <div class="subtitulo-ranking">Aprofundamento: as 5 melhores</div>
 
   <div class="card-peca">
     <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/reel/DdEesZ3ETwx/" target="_blank">09/09</a></div>
-      <div class="formato-peca">vídeo · 09/09</div>
+      <div class="titulo-peca">20/11 · vídeo · <a href="https://www.instagram.com/reel/Df9gSjuDrWk/" target="_blank">instagram.com/reel/Df9gSjuDrWk</a></div>
     </div>
-    <p>2.354 pessoas alcançadas, 10 salvamentos (o maior número do período), 7 comentários, 7 compartilhamentos. Tempo médio assistido: 19,9 s de 64 s.</p>
+    <p>338 pessoas alcançadas, o maior alcance do mês; 57 curtidas, 2 comentários e 2 seguidores novos vindos do vídeo. Tempo médio assistido: 13,4 s de 38 s.</p>
     <h4>Como foi construído</h4>
-    <p>Abre com a tela dividida: em cima, a ilustração 3D de um joelho com artrose; embaixo, o Dr. Koka no consultório, com a legenda aparecendo palavra a palavra. O vídeo alterna a ilustração e a cena real ao longo dos 64 segundos, com cerca de 11 cortes. Por volta dos 45 segundos, a agulha do procedimento aparece de verdade. Ao falar das próximas etapas do tratamento, cita o ácido hialurônico e a célula-tronco. Termina na ação, sem frase de fechamento e sem convite.</p>
-    <h4>O que a fala faz</h4>
-    <p>Abre pelo caso, nos primeiros seis segundos: o paciente tem artrose no joelho. Daí em diante, a fala alterna entre explicar a quem assiste o que a onda de choque causa na artrose e falar com o paciente durante o procedimento. Traduz o exame em algo que se vê (o espaço escuro na imagem é o espaço da articulação) e responde ao medo da agulha antes de ela aparecer: a pele já foi anestesiada. Não há fecho falado; é o texto do post que diz com quem o vídeo conversa ("incomoda até pra levantar da cadeira") e amarra a ideia.</p>
+    <p>O Dr. Koka abre de frente, em fundo liso, dizendo que vai descobrir como anda a força de quem assiste. Até os 9 segundos propõe, falando, o desafio: levantar da cadeira sem usar as mãos; a cadeira não aparece na tela. Depois, a fala leva a mesma dificuldade a sair do carro e levantar do sofá, e a imagem mostra, em tela dividida, um homem se apoiando para levantar de uma maca, e depois o carro e o sofá. Entre 25 e 32 segundos aparece um exercício no step, que é outro movimento. Fecha dizendo para não esperar que levantar da cadeira vire um desafio.</p>
     <h4>O que fez funcionar</h4>
-    <p>Prova: a ilustração mostra o que a fala explica, e a cena real mostra o procedimento acontecendo, em vez de só descrevê-lo. Atenção: o caso e a imagem do joelho já estão na tela nos primeiros segundos, sem apresentação.</p>
+    <p>Atenção: o vídeo pede a quem assiste para se testar antes de explicar qualquer coisa.</p>
     <h4>O que faltou</h4>
-    <p>Fechamento: o vídeo acaba no meio da ação, sem uma frase que amarre o que a pessoa acabou de ver.</p>
+    <p>A cadeira do desafio nunca aparece, e o desafio só é dito depois da fala de abertura; nos primeiros segundos não há nada na tela que mostre o teste. Ninguém compartilhou nem salvou.</p>
     <h4>O que replicar</h4>
-    <p>1. Ilustração 3D e procedimento real juntos, com o médico explicando.<br>
-    2. Alternar a ilustração com a cena real a cada etapa, mostrar o instrumento do procedimento de verdade e manter a legenda palavra a palavra.<br>
-    3. Gravar o próximo bastidor de procedimento com a mesma estrutura, incluindo a explicação das próximas etapas do tratamento (célula-tronco entre elas), e acrescentar uma frase de fechamento nos últimos segundos.<br>
-    4. Não serve para procedimento cuja etapa principal não aparece em imagem, ou que exija mostrar o paciente além do que ele autorizou.</p>
+    <p>1. Convidar quem assiste a se testar antes da explicação.<br>
+    2. Desafio simples e seguro na primeira frase, a mesma ação levada a duas ou três cenas do dia, e fecho que volta ao desafio.<br>
+    3. No próximo vídeo de autoteste, mostrar o objeto e o desafio escrito na tela no primeiro segundo e deixar uns 3 segundos para a pessoa tentar. Vamos olhar se o tempo médio assistido passa de 13,4 s e se aparece pelo menos 1 compartilhamento, 14 dias depois da publicação.<br>
+    4. Não serve para teste que exija esforço com risco de queda para quem já tem limitação, nem para teste que leve a pessoa a se diagnosticar sozinha.</p>
     <h4>Grau de certeza</h4>
-    <p>É a segunda vez que um bastidor de consultório lidera o mês (em agosto também foi); por que esta peça funcionou é hipótese, sem teste que separe a estrutura do tema joelho.</p>
+    <p>Hipótese. A peça é a de maior alcance, mas a distância para a mediana do mês é pequena (338 contra 262 pessoas).</p>
   </div>
 
   <div class="card-peca">
     <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/reel/Dc-9HR8gUbS/" target="_blank">07/09</a></div>
-      <div class="formato-peca">vídeo · 07/09</div>
+      <div class="titulo-peca">27/11 · carrossel · <a href="https://www.instagram.com/p/DgPhc7UsrX8/" target="_blank">instagram.com/p/DgPhc7UsrX8</a></div>
     </div>
-    <p>1.218 pessoas alcançadas, a maior intenção de vídeo do período: 8 compartilhamentos e 7 comentários. Tempo médio assistido: 6,5 s de 9 s, cerca de 73% do vídeo.</p>
+    <p>321 pessoas alcançadas, o maior alcance entre os carrosséis do mês; 26 curtidas e 2 comentários. Estava com 11 dias no ar.</p>
     <h4>Como foi construído</h4>
-    <p>Menos de nove segundos. Abre com a imagem do osso de quem faz musculação, com legenda grande; por volta dos 3,4 segundos entra a do osso de quem é sedentário, para comparar. A partir dos 6 segundos, fecha com a pergunta: como você acha que está o seu?</p>
-    <h4>O que a fala faz</h4>
-    <p>Fala com quem assiste do começo ao fim: apresenta o osso de quem faz musculação, contrasta com o de quem é sedentário e devolve a pergunta para a pessoa pensar no próprio. O concreto está na imagem, e a fala só aponta para ela. O texto do post leva a consequência que o vídeo não diz: "não depender de muleta, andador ou cuidador daqui a vinte anos".</p>
+    <p>Cinco cards. A capa traz, pequeno, "A dor no joelho melhorou." e, grande, "Então posso parar de fazer os exercícios?", sobre uma foto do Dr. Koka de jaleco olhando exames no consultório. O card 2 diz que é nessa hora que muita gente começa a negociar consigo mesma e traz três falas internas ("Hoje não precisa.", "Amanhã eu faço.", "Já estou bem mesmo..."). O card 3 vira com "Só que tem um detalhe": a dor pode diminuir antes de a força e o movimento se recuperarem. O card 4 fala de artrose e de manter o que foi conquistado. O card 5 fecha com uma pergunta em caixa própria. O texto do post não repete os cards e acrescenta que intensidade e frequência acompanham a evolução de cada pessoa.</p>
     <h4>O que fez funcionar</h4>
-    <p>Atenção e prova na mesma imagem: a comparação entre os dois ossos se completa antes da metade do vídeo e se entende sem explicação. Convite: a pergunta final faz a pessoa se comparar, o que combina com o número alto de compartilhamentos.</p>
-    <h4>O que replicar</h4>
-    <p>1. Uma imagem que mostra a diferença e uma pergunta que faz a pessoa se colocar nela.<br>
-    2. Escolher um par visual (com e sem hábito, antes e depois) que se entenda sem explicação e cortar a fala ao mínimo que aponta para ele.<br>
-    3. Repetir o formato com outro par (cartilagem gasta e preservada, por exemplo), abaixo de 15 segundos.<br>
-    4. Não serve quando o assunto precisa de explicação para não virar promessa de resultado, nem quando a imagem comparativa não tem origem conhecida.</p>
-    <h4>Grau de certeza</h4>
-    <p>Peça única desse formato no período; sinal forte deste mês, a confirmar com uma segunda peça.</p>
-  </div>
-
-  <div class="card-peca">
-    <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/reel/Dc3m1BqFKdj/" target="_blank">04/09</a></div>
-      <div class="formato-peca">vídeo · 04/09</div>
-    </div>
-    <p>2.627 pessoas alcançadas, o maior alcance do período; intenção no meio da tabela (4 comentários, 6 compartilhamentos, 3 salvamentos). Tempo médio assistido: 12,8 s de 70 s.</p>
-    <h4>Como foi construído</h4>
-    <p>Nos primeiros cinco segundos, o painel de cima alterna duas ilustrações 3D de um punho fraturado, com o Dr. Koka embaixo, e o caso do paciente abre a peça. Entre 26 e 45 segundos, o caso vira um aviso: fratura pode ser sinal de osteoporose. Fecha na ideia de "cascata de fratura", sem convite.</p>
-    <h4>O que a fala faz</h4>
-    <p>Abre pelo caso, com idade e circunstância: a paciente de 70 anos caiu em casa e fraturou o punho. Em alguns momentos fala com ela, mas a virada é dirigida a quem assiste: fratura de punho, ombro, coluna ou quadril pode ser um dos primeiros sinais da osteoporose (26 a 39 segundos). Responde a uma crença comum, a de que basta tomar cálcio (44 a 52 segundos), e termina com uma frase dita à paciente, de que agora chega de quebrar. O texto do post acrescenta a ideia em primeira pessoa: não tratar só o osso que quebrou.</p>
-    <h4>O que fez funcionar</h4>
-    <p>Atenção: um caso com consequência, mostrado com a ilustração, logo no começo. O caso abre para uma condição maior do que o paciente mostrado, e suspeitamos que seja isso que diferencia esta peça do outro caso de fratura do período (02/10, abaixo).</p>
+    <p>Atenção: a capa é a pergunta que o paciente faz na consulta, num momento que ele reconhece, com quem responde na foto. Prova: o médico real na capa.</p>
     <h4>O que faltou</h4>
-    <p>Convite: muita gente chegou, e a intenção ficou no meio da tabela. O começo atrai mais do que o fim leva a agir; o vídeo termina no aviso, sem dizer à pessoa o que fazer com ele.</p>
+    <p>A pergunta final ("vai esperar ele incomodar de novo?") passa perto de cobrar o leitor.</p>
     <h4>O que replicar</h4>
-    <p>1. Começar por um caso com consequência que vale para muita gente além do paciente.<br>
-    2. Abrir com a ilustração em cima e o médico embaixo e chegar cedo à virada ("isso pode ser sinal de outra coisa").<br>
-    3. Manter a mesma abertura e trocar o fechamento por um convite claro (o que a pessoa pode perguntar ao médico, por exemplo), e comparar comentários e compartilhamentos.<br>
-    4. Não serve quando o caso é raro ou muito específico, porque a pessoa não se reconhece nele.</p>
+    <p>1. Capa com a dúvida que o paciente leva à consulta, com o Dr. Koka na foto.<br>
+    2. Título da capa em pergunta curta na voz do paciente, sobre uma foto do Dr. Koka no consultório.<br>
+    3. Nos próximos dois carrosséis, manter a capa em pergunta do paciente e mudar só a imagem: um com foto do Dr. Koka, outro com imagem de banco, com duas semanas entre eles. Vamos olhar se o da foto alcança pelo menos 1,3 vez o outro, 14 dias depois de cada publicação. Com um carrossel de cada lado, o resultado é indício, não prova.<br>
+    4. Não serve para tema sem uma dúvida concreta do paciente, como data comemorativa ou mensagem de marca. A pergunta final devolve a escolha à pessoa, sem cobrar.</p>
     <h4>Grau de certeza</h4>
-    <p>O alcance é fato; por que a intenção ficou no meio é hipótese.</p>
+    <p>Sinal deste mês, a confirmar. Desde setembro foram só cinco carrosséis; este ficou no meio deles e abaixo do de 22/10 (454 pessoas).</p>
   </div>
 
   <div class="card-peca">
     <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/reel/DdbR1ThieKu/" target="_blank">18/09</a></div>
-      <div class="formato-peca">vídeo · 18/09</div>
+      <div class="titulo-peca">25/11 · vídeo · <a href="https://www.instagram.com/reel/DgKY7GYDOyv/" target="_blank">instagram.com/reel/DgKY7GYDOyv</a></div>
     </div>
-    <p>1.704 pessoas alcançadas; intenção no meio da tabela (3 comentários, 3 compartilhamentos, 3 salvamentos). Tempo médio assistido: 15,2 s de 53 s.</p>
+    <p>293 pessoas alcançadas; a segunda maior intenção entre os vídeos (40 curtidas, 2 comentários, 1 compartilhamento). Tempo médio assistido: 12,0 s de 37 s.</p>
     <h4>Como foi construído</h4>
-    <p>Nos primeiros sete segundos, o teste do calcanhar feito ao vivo em cima e o Dr. Koka embaixo, com a promessa de um "teste rápido que salva você das dores". O assunto do post é fascite plantar e onda de choque. Perto dos 49 segundos, convida para o link da bio, o único convite claro entre as cinco melhores.</p>
-    <h4>O que a fala faz</h4>
-    <p>Abre com uma instrução direta a quem assiste: apertar o meio do calcanhar. A fala vai do teste ao provável diagnóstico e dele ao tratamento, responde ao susto com o nome (não tem nada de elétrico, apesar do nome assustador) e explica como funciona com uma imagem simples, a de um empurrão para o corpo fazer o que já sabe fazer, antes do convite ao link.</p>
+    <p>O Dr. Koka, em pé, aponta o lugar da dor e depois o quadril, e faz ele mesmo a pergunta que o paciente faria: se não é ali que está doendo. Entre 11 e 15 segundos, mãos no joelho; de 20 a 30 segundos, exame de joelho e perna e ultrassom. Fecha no risco de tratar o joelho por meses e descobrir que o problema estava no quadril: investigar vem antes.</p>
     <h4>O que fez funcionar</h4>
-    <p>Atenção: a pessoa recebe algo para fazer no próprio corpo nos primeiros segundos, junto com a promessa de utilidade.</p>
-    <h4>O que replicar</h4>
-    <p>1. Dar à pessoa um teste para fazer no próprio corpo logo no começo.<br>
-    2. Abrir pelo teste e pela promessa, e não pelo nome da doença.<br>
-    3. Repetir com outra condição que tenha um teste simples e seguro em casa, manter o convite ao link e conferir os cliques do Linktree nos dias seguintes à publicação, que hoje não temos por peça.<br>
-    4. Não serve para condição em que o autoteste pode assustar ou levar a pessoa a se diagnosticar sozinha sem procurar avaliação.</p>
-    <h4>Grau de certeza</h4>
-    <p>Peça única desse formato no período; sinal deste mês. Se o convite trouxe clique, não sabemos.</p>
-  </div>
-
-  <div class="card-peca">
-    <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/reel/DdjATkqj4W4/" target="_blank">21/09</a></div>
-      <div class="formato-peca">vídeo · 21/09</div>
-    </div>
-    <p>640 pessoas alcançadas; o maior tempo assistido do período, 24,8 s de 41 s (61%); 4 salvamentos.</p>
-    <h4>Como foi construído</h4>
-    <p>Título fixo "Top 6" e o Dr. Koka num plano único, sem nenhum corte nos 41 segundos. A lista não segue a ordem: entram o 5º, o 3º, o 6º, o 2º e o 4º, e o 1º só aparece aos 31,8 segundos, nos cerca de nove segundos finais.</p>
-    <h4>O que a fala faz</h4>
-    <p>Abre com o pedido do Top 6 feito ao médico, numa voz que o vídeo não identifica. Faz uma ressalva só, logo no começo (depende de cada caso, mas vamos falar no geral), e depois segue sem hesitar. No meio, desmonta uma expectativa: a cirurgia aparece em 3º lugar, para quando os outros tratamentos não deram certo. O 1º lugar, a perda de peso, vem nos nove segundos finais, e o texto do post não o revela.</p>
-    <h4>O que fez funcionar</h4>
-    <p>Retenção: a lista guarda o primeiro lugar, a resposta mais esperada, para o fim, e quem começou a assistir ficou.</p>
+    <p>Atenção: uma contradição entre onde dói e onde pode estar o problema, mostrada com o corpo. Prova: quando a fala é sobre exame, a imagem mostra o exame. A dúvida do paciente, dita pelo médico, antecipa a objeção de quem assiste.</p>
     <h4>O que faltou</h4>
-    <p>Distribuição: quem assistiu ficou, mas pouca gente nova chegou (640 pessoas). Por que o alcance ficou baixo, não sabemos.</p>
+    <p>Nos primeiros segundos, o joelho que ele aponta fica fora do quadro.</p>
     <h4>O que replicar</h4>
-    <p>1. Uma lista que guarda o primeiro lugar para o fim.<br>
-    2. Deixar a estrutura da lista visível desde o primeiro segundo.<br>
-    3. Manter a lista e colocar antes do título uma cena ou dor concreta, para ver se o alcance acompanha o tempo assistido.<br>
-    4. Não serve quando a ordenação vira promessa de resultado de um tratamento sobre outro sem base, ou quando a lista ultrapassa o que cabe em 41 segundos.</p>
+    <p>1. Mostrar com o corpo uma contradição entre o que a pessoa sente e onde pode estar a causa.<br>
+    2. Apontar no próprio corpo com o enquadramento até o pé nos primeiros 6 segundos, e dizer em voz alta a dúvida do paciente.<br>
+    3. Entra no teste de abertura descrito em "O que esse ciclo ensina".<br>
+    4. Não serve quando a contradição é de caso raro: em vez de reconhecimento, gera susto.</p>
     <h4>Grau de certeza</h4>
-    <p>O tempo assistido é fato; a leitura do alcance é hipótese.</p>
+    <p>Hipótese, apoiada em uma peça.</p>
+  </div>
+
+  <div class="card-peca">
+    <div class="cabecalho-peca">
+      <div class="titulo-peca">04/11 · vídeo · <a href="https://www.instagram.com/reel/DfUXQgoiS6H/" target="_blank">instagram.com/reel/DfUXQgoiS6H</a></div>
+    </div>
+    <p>317 pessoas alcançadas, o terceiro maior alcance do mês, mas a segunda menor intenção entre os vídeos: 38 curtidas e nenhum comentário, compartilhamento ou salvamento; 1 seguidor novo, somando Instagram e Facebook. Tempo médio assistido: 11,8 s de 37 s.</p>
+    <h4>Como foi construído</h4>
+    <p>Gravação de consulta. Nos primeiros 6,5 segundos, uma voz em primeira pessoa conta uma queda, com "Há mais de 20 anos" na tela, enquanto a imagem mostra o médico olhando exames; a voz provavelmente é da paciente, mas nada na tela diz quem fala. Aos 6,5 segundos o assunto passa ao ombro, com termos técnicos e exames em close. Entre 20 e 28 segundos, medicação e fisioterapia; de 28 a cerca de 31,5 segundos, ondas de choque começando na perna, na altura do joelho, com close num braço por volta de 30 a 31,5 segundos e, até cerca de 35 segundos, uma infiltração no joelho com agulha e ultrassom, enquanto a conversa é sobre ombro e quadril. Fecha com a ideia de começar do começo.</p>
+    <h4>O que faltou</h4>
+    <p>Convite: não há nenhuma frase dirigida a quem assiste; só o texto do post convida. Atenção: a abertura é um pedaço de relato sem dizer quem fala, o assunto muda aos 6,5 segundos e o miolo é o laudo de um caso específico. Por que a peça alcançou tanta gente, o vídeo não mostra.</p>
+    <h4>O que evitar</h4>
+    <p>1. Bastidor que fica no caso daquele paciente, sem nada que quem assiste reconheça em si.<br>
+    2. Abrir com uma frase completa do paciente, com "Paciente" escrito na tela; cortar para um problema só; traduzir os termos técnicos em texto simples; mostrar o tratamento na mesma região de que se fala.<br>
+    3. No próximo bastidor de consulta, aplicar essas quatro mudanças. Vamos olhar se aparece pelo menos 1 compartilhamento e se o alcance passa de 317 pessoas, 14 dias depois da publicação.<br>
+    4. O caso fechado em si serve para quem já é paciente e acompanha o perfil; para quem ainda não conhece o Dr. Koka, a frase que fala com ele vem antes do caso.</p>
+    <h4>Grau de certeza</h4>
+    <p>Hipótese.</p>
+  </div>
+
+  <div class="card-peca">
+    <div class="cabecalho-peca">
+      <div class="titulo-peca">30/11 · vídeo · <a href="https://www.instagram.com/reel/DgXP3eeEUnn/" target="_blank">instagram.com/reel/DgXP3eeEUnn</a></div>
+    </div>
+    <p>231 pessoas alcançadas e a maior intenção entre os vídeos do mês: 6 compartilhamentos (dos 9 que os posts do mês tiveram), 1 salvamento, 1 comentário e 2 seguidores novos vindos do vídeo. Tempo médio assistido: 9,6 s de 48 s. Estava com 8 dias no ar.</p>
+    <h4>Como foi construído</h4>
+    <p>Abre com um modelo 3D de prótese girando no alto da tela e o Dr. Koka embaixo. Aos 5 segundos pergunta o que a pessoa já tentou até chegar à indicação de prótese. Entre 11 e 18 segundos, um procedimento no joelho com agulha e ultrassom; de 18 a 30, perguntas concretas do dia a dia (caminhar, subir escadas, treinar, dormir), com imagens que nem sempre correspondem à pergunta: "dormir bem" aparece sobre uma cena de treino com caixote. Mostra a prótese numa mão de luva e diz que a cirurgia pode ser uma excelente opção quando existe indicação. Fecha convidando a levar as dúvidas para a consulta, porque a pessoa tem direito de entender a decisão.</p>
+    <h4>O que fez funcionar</h4>
+    <p>Atenção: o assunto é uma decisão que a pessoa está vivendo. Convite: a peça entrega perguntas que se levam à consulta, com uma posição equilibrada, sem empurrar nem condenar a cirurgia. Suspeitamos que tenha sido enviada a quem recebeu a indicação, o que combina com os 6 compartilhamentos.</p>
+    <h4>O que replicar</h4>
+    <p>1. Vídeo para quem está diante de uma decisão de tratamento, com as perguntas para levar à consulta.<br>
+    2. Cada pergunta do dia a dia com a imagem dela, posição equilibrada e fecho que devolve a decisão à pessoa.<br>
+    3. Fazer mais dois vídeos sobre outra decisão de tratamento com a mesma estrutura. Vamos olhar se cada um passa de 3 compartilhamentos, 14 dias depois da publicação, e reler o 30/11 com 30 dias no ar.<br>
+    4. Não serve para decisão em que a pessoa não tem escolha real, como urgência, nem quando a lista de perguntas vira promessa de resultado.</p>
+    <h4>Grau de certeza</h4>
+    <p>Sinal deste mês, a confirmar: com 8 dias no ar, o número ainda é preliminar.</p>
   </div>
 
   <div class="subtitulo-ranking">Aprofundamento: as que ficaram para trás</div>
 
   <div class="card-peca">
     <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/p/DdJQRqjDSsy/" target="_blank">11/09</a></div>
-      <div class="formato-peca">carrossel · 11/09</div>
+      <div class="titulo-peca">23/11 · carrossel · <a href="https://www.instagram.com/p/DgFOQzmREKo/" target="_blank">instagram.com/p/DgFOQzmREKo</a></div>
     </div>
-    <p>146 pessoas alcançadas, o menor alcance do período.</p>
+    <p>202 pessoas alcançadas, empatado no menor alcance do mês; 15 curtidas e nenhuma outra ação.</p>
     <h4>Como foi construído</h4>
-    <p>Cinco cards. A capa pergunta "Será que existe idade para ser saudável?" sobre a imagem de um homem jovem e um idoso à mesa, com uma ampulheta entre eles. Os três cards seguintes trazem um personagem cada (um pedreiro, uma costureira, um motorista), com uma frase entre aspas ("Dor no joelho é do trabalho mesmo") e o que aquela dor virou depois de décadas. O último card, sobre uma foto do Dr. Koka examinando um paciente, fecha com "Vitalidade e saúde, mesmo na velhice, é uma decisão que se repete".</p>
-    <h4>O que o texto faz</h4>
-    <p>A capa promete um tema abstrato, idade e saúde, e os cards do meio entregam outro, concreto: frases que normalizam a dor, com a profissão e os anos de cada personagem. Cada card do meio responde a uma desculpa que a pessoa dá a si mesma, mas nenhuma delas chega à capa.</p>
+    <p>Cinco cards. A capa diz que existem dois tipos de remédio importantes para quem sente dor nas articulações, numa frase de 15 palavras, sobre uma imagem dividida: comprimidos em cima e uma pessoa sem rosto subindo numa caixa com peso embaixo, ou seja, o exercício já aparece na capa. O card 2 apresenta o primeiro, o remédio para quando a dor aparece; o card 3 revela o segundo, que não se encontra na farmácia: o exercício físico. O card 4 traz o Dr. Koka atendendo um joelho e diz que o exercício não substitui todo medicamento, mas faz parte do tratamento. O card 5 fecha perguntando se a pessoa tem se lembrado do segundo remédio, sobre uma imagem de banco.</p>
     <h4>O que faltou</h4>
-    <p>Atenção: a capa faz uma pergunta abstrata, e as dores concretas (joelho, lombar, pescoço) estão nos cards 2 a 4, onde só chega quem já passou da capa.</p>
+    <p>Atenção: a capa é uma afirmação do médico, longa, sem a dúvida de quem lê.</p>
     <h4>O que evitar</h4>
-    <p>1. Capa com ideia geral quando o conteúdo tem uma dor concreta.<br>
-    2. Levar para a capa a frase que a pessoa já disse a si mesma, como "Dor no joelho é do trabalho mesmo", com o personagem.<br>
-    3. Refazer este carrossel com o card 2 como capa e comparar o alcance.<br>
-    4. A capa abstrata pode funcionar em data comemorativa ou mensagem de marca, quando a pessoa já espera uma reflexão.</p>
+    <p>1. Capa com uma afirmação longa do médico, sem a dúvida de quem lê.<br>
+    2. Trocar a afirmação por uma pergunta curta e levar o médico real para a capa ou para o card 2.<br>
+    3. Entra no teste da capa descrito no carrossel de 27/11.<br>
+    4. Em lista assumida ("essa lista é minha", como em 22/10), a capa pode ser uma afirmação que anuncia o conteúdo, porque a promessa é a lista, não um segredo.</p>
     <h4>Grau de certeza</h4>
-    <p>Hipótese; carrossel teve só três peças no período, pouco para comparar.</p>
+    <p>Hipótese. Os dois carrosséis do mês têm o mesmo tema e quase o mesmo fecho, saíram com 4 dias de diferença, e quem viu os dois agiu na mesma proporção (8,7 e 7,4 curtidas e comentários a cada 100 pessoas): a diferença está em quantas pessoas chegaram.</p>
   </div>
 
   <div class="card-peca">
     <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/reel/DetrST0DODF/" target="_blank">20/10</a></div>
-      <div class="formato-peca">vídeo · 20/10</div>
+      <div class="titulo-peca">18/11 · vídeo · <a href="https://www.instagram.com/reel/Df4Woj3GTju/" target="_blank">instagram.com/reel/Df4Woj3GTju</a></div>
     </div>
-    <p>228 pessoas alcançadas, o segundo menor alcance; intenção acima da mediana dos vídeos (2 compartilhamentos). Tempo médio assistido: 14,9 s de 69 s (22%).</p>
+    <p>202 pessoas alcançadas, empatado no menor alcance do mês; 12 curtidas, o menor número entre os vídeos, e 2 compartilhamentos. Tempo médio assistido: 5,8 s de 10,6 s.</p>
     <h4>Como foi construído</h4>
-    <p>Abre definindo o tratamento, "feito com o seu próprio sangue", sobre imagens de uma seringa. Entre as peças analisadas, é a edição mais movimentada, com cerca de 14 cortes em 69 segundos. O convite para o link da bio vem só nos últimos cinco segundos, depois de mais de um minuto de explicação do PRP.</p>
-    <h4>O que a fala faz</h4>
-    <p>Abre perguntando como um tratamento feito com o próprio sangue pode ajudar e, em seguida, vem a apresentação do médico (5 a 11 segundos). Depois da definição e do passo a passo técnico, as ressalvas se acumulam, com o "pode ajudar" repetido e o resultado limitado a parte dos pacientes, por alguns meses. Não aparece paciente nem dúvida de quem assiste sendo respondida: as ressalvas tratam da cautela do médico. O texto do post repete a fala.</p>
+    <p>Um plano só, de um homem idoso num aparelho de academia, com dois blocos de texto fixos desde o primeiro segundo: o primeiro diz que fazer o básico é o que mais trata o envelhecimento, e o segundo, em letra menor, pede para ativar o corpo quatro vezes por semana. Não tem fala, e o Dr. Koka não aparece; só o @drkoka_.</p>
     <h4>O que faltou</h4>
-    <p>Atenção: a abertura parte da técnica, sem pergunta e sem caso; quem não conhece PRP não tem motivo para parar. A edição movimentada não compensou.</p>
+    <p>Atenção: não há voz, rosto do médico nem situação de consultório, e todo o texto aparece de uma vez, sem nada que entre depois.</p>
     <h4>O que evitar</h4>
-    <p>1. Abrir pelo nome ou pela definição do tratamento.<br>
-    2. Começar pelo paciente que chega com a dor e trazer o PRP como parte do caso, como o 09/09 fez com o joelho.<br>
-    3. Regravar o tema PRP dentro de um bastidor de procedimento real e comparar com esta versão.<br>
-    4. A explicação de técnica funciona para quem já está decidindo, no Stories ou depois de uma consulta; no feed, para alcançar gente nova, ela vem depois do caso.</p>
-    <h4>Grau de certeza</h4>
-    <p>Suspeitamos, sem prova. É a segunda peça, desde agosto, em que o tratamento como assunto principal ficou abaixo do esperado, enquanto o tratamento dentro de um caso foi bem. Não há dado que prove a causa.</p>
-  </div>
-
-  <div class="card-peca">
-    <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/reel/Dd_irmVgblf/" target="_blank">02/10</a></div>
-      <div class="formato-peca">vídeo · 02/10</div>
-    </div>
-    <p>571 pessoas alcançadas, a menor intenção entre os vídeos: 35 curtidas, nenhum comentário, compartilhamento ou salvamento. Tempo médio assistido: 10,4 s de 32 s.</p>
-    <h4>Como foi construído</h4>
-    <p>Abre com a radiografia de um punho em cima e o Dr. Koka com o paciente embaixo, sem texto que diga a quem assiste por que olhar para ela; a legenda na tela só transcreve a fala. Entre 9 e 25 segundos, ele explica ao paciente o plano: novas radiografias nas semanas seguintes e, se o osso sair do lugar, a cirurgia para passar um fio, que aparece desenhado em linha azul sobre a radiografia. Fecha com um comentário descontraído entre 26 e 32 segundos, sem convite.</p>
-    <h4>O que a fala faz</h4>
-    <p>Abre apresentando o caso ao próprio paciente: fratura grave no punho, com desvio. A fala segue dirigida a ele (pede que mexa a mão, lembra o que já tinha explicado), e o plano é concreto, com radiografia em uma semana e em quinze dias e a possibilidade de passar um fio, mas nunca vira aviso a quem assiste. O fim não se entende bem no áudio. A abertura mais forte do lote está no texto do post, a pergunta citada abaixo, e o vídeo não a usa.</p>
-    <h4>O que faltou</h4>
-    <p>Convite e atenção: o caso fica no acompanhamento daquele paciente, e a explicação é dirigida a ele, não a quem assiste. Diferente da fratura de 04/09, que virava um aviso sobre osteoporose, aqui não há nada que o espectador reconheça em si, nem algo que valha guardar ou mandar para alguém.</p>
-    <h4>O que evitar</h4>
-    <p>1. Caso que termina no próprio paciente.<br>
-    2. Antes de editar um bastidor, perguntar "o que este caso diz para quem não está nele?" e pôr a resposta em texto na tela nos primeiros segundos, antes da explicação dirigida ao paciente.<br>
-    3. Usar a pergunta do texto do post ("Engessou, agora é só esperar? Não exatamente.") como abertura em tela no próximo bastidor de acompanhamento.<br>
-    4. O caso fechado em si serve para quem já é paciente e acompanha o perfil; para alcançar gente nova, a pergunta geral precisa vir antes do caso.</p>
-    <h4>Grau de certeza</h4>
-    <p>Hipótese apoiada na comparação direta com 04/09 (mesmo formato, mesmo tipo de lesão, resultado oposto).</p>
-  </div>
-
-  <div class="card-peca">
-    <div class="cabecalho-peca">
-      <div class="titulo-peca"><a href="https://www.instagram.com/reel/DdoJ8UpjXrF/" target="_blank">23/09</a></div>
-      <div class="formato-peca">vídeo · 23/09</div>
-    </div>
-    <p>278 pessoas alcançadas, a segunda menor intenção: 24 curtidas e nenhuma outra ação. Tempo médio assistido: 6,6 s de 18 s.</p>
-    <h4>Como foi construído</h4>
-    <p>Texto em tela sobre música. Cena em preto e branco do Dr. Koka mobilizando a perna de um paciente deitado, com cerca de quatro cortes e duas frases em tela: "O segredo para uma vida mais saudável é aprender a ouvir seus limites" e "Quem aprende a escutar, chega mais longe com menos dor." Sem convite.</p>
-    <h4>O que o texto faz</h4>
-    <p>Sem fala. A frase em tela é uma tese, sem nada que a pessoa possa verificar em si; o concreto ficou só no texto do post.</p>
-    <h4>O que faltou</h4>
-    <p>Atenção: as frases são gerais e a cena não mostra o que elas dizem. Os sinais concretos que dariam razão para parar (rigidez pela manhã, desconforto depois de muito tempo sentado, cansaço que não bate com o esforço) estão no texto do post, fora do vídeo.</p>
-    <h4>O que evitar</h4>
-    <p>1. Frase de reflexão sobre uma cena que não a ilustra.<br>
-    2. Colocar na tela os sinais que a pessoa reconhece, um por vez, sobre as imagens do exame.<br>
-    3. Reeditar o mesmo material com os três sinais do texto do post em tela e comparar.<br>
+    <p>1. Frase geral sobre uma cena sem voz e sem progressão.<br>
+    2. Se o tema voltar: cena de paciente ou do Dr. Koka, uma frase curta no primeiro segundo e a segunda entrando depois.<br>
+    3. No próximo vídeo desse tipo, usar a cena de consultório com o texto em duas entradas. Vamos olhar se o alcance passa de 262 pessoas (a mediana dos vídeos de novembro) e se as curtidas passam de 10 a cada 100 pessoas alcançadas (no 18/11 foram 6), 14 dias depois da publicação.<br>
     4. A frase de reflexão cabe como fechamento de uma peça que já mostrou algo concreto.</p>
     <h4>Grau de certeza</h4>
-    <p>Hipótese.</p>
-  </div>
-
-  <div class="card" style="margin-bottom: 14px;">
-    <div class="rotulo" style="font-weight:700; margin-bottom: 8px;">Mesma gravação, três cortes</div>
-    <p style="font-size:13px; line-height:1.6;">O vídeo de <a href="https://www.instagram.com/reel/DdEesZ3ETwx/" target="_blank">09/09</a>, o vídeo de <a href="https://www.instagram.com/reel/DdoJ8UpjXrF/" target="_blank">23/09</a> e a foto do último card do carrossel de <a href="https://www.instagram.com/p/DdJQRqjDSsy/" target="_blank">11/09</a> saíram da mesma sessão de gravação. O mesmo material gerou a peça mais bem colocada do período (2.354 pessoas) e duas das quatro peças que ficaram para trás (278 e 146 pessoas). Em 09/09, as imagens da sessão acompanham a fala: a ilustração explica, o procedimento aparece de verdade. Em 23/09, a mesma sessão virou fundo de texto em tela, com frases gerais que a cena não ilustra; no carrossel, a foto fecha uma sequência sobre idade e vitalidade. As três peças também diferem em formato, duração e no uso de fala, então não dá para dizer que o corte, sozinho, explica a diferença. O que dá para levar para a próxima sessão: cada corte sai da sala com uma informação concreta própria, e a imagem acompanha o que está sendo dito.</p>
-  </div>
-
-  <div class="card" style="margin-bottom: 14px;">
-    <div class="rotulo" style="font-weight:700; margin-bottom: 8px;">Peça de contexto</div>
-    <p style="font-size:13px; line-height:1.6;">Em 07/10 foi ao ar o bastidor em que o paciente conta a própria história junto com o Dr. Koka (<a href="https://www.instagram.com/reel/DeMM_kKCXQk/" target="_blank">instagram.com/reel/DeMM_kKCXQk</a>), o formato que combinamos testar em agosto.</p>
+    <p>Hipótese. É a segunda peça de frase sobre imagem sem fala que fica para trás (a primeira foi 23/09). Os 2 compartilhamentos mostram que a mensagem chegou a alguém.</p>
   </div>
 
   <div class="leitura-bloco" style="margin-top: 18px;">
     <div class="rotulo">O que esse ciclo ensina</div>
-    <p>As peças que lideraram setembro e outubro têm algo em comum na abertura: uma comparação (o osso), um teste (o calcanhar), uma lista com a resposta guardada (o Top 6) ou um caso com consequência (a fratura, o joelho). As que ficaram para trás abrem com uma definição (o PRP), um exame sem texto que diga a quem assiste por que olhar para ele (a radiografia) ou uma frase geral (os limites, a idade). A quantidade de cortes não separa os dois grupos (o vídeo mais cortado ficou para trás, e o sem nenhum corte ficou entre as melhores), e o convite para o link aparece dos dois lados; sem o clique por peça, não sabemos se ajuda. Por enquanto, isso se sustenta como sinal, não como regra.</p>
-    <p style="margin-top:12px;">A fala e o texto seguem o mesmo desenho da edição. As peças que lideraram pedem a quem assiste para se verificar ou ver algo acontecer (o teste do calcanhar, a comparação dos ossos, o ranking), e três das que ficaram para trás abrem com uma tese ou uma definição (a frase sobre limites, a pergunta sobre idade, o PRP).</p>
-    <p style="margin-top:12px;">O caso de consultório parece render quando a fala o transforma em aviso para quem assiste: em 04/09 a fratura vira alerta de osteoporose, e em 02/10 a fala fica no paciente. O público e o tema também mudaram entre as duas, então é suspeita, não conclusão.</p>
-    <p style="margin-top:12px;">Nas peças que foram bem, a dúvida de quem assiste aparece nomeada e respondida em uma frase curta (o nome assustador da onda de choque, a cirurgia, o cálcio sozinho, a agulha); em 20/10 as ressalvas falam da cautela do médico, não da dúvida do público. O carrossel de 11/09 é feito de desculpas respondidas e teve o menor alcance, então isso sozinho não basta.</p>
-    <p style="margin-top:12px;">Em algumas peças, a fala e o texto do post puxaram para lados diferentes: em 02/10 a melhor abertura ficou no texto do post; em 09/09 o vídeo não fecha e o texto do post fecha; em 21/09 a resposta final do vídeo não aparece no texto do post; em 20/10 a edição é a mais movimentada e a fala, a mais hesitante; em 11/09 o miolo é forte e a capa, fraca. Tudo isso é associação vista em poucas peças, não causa.</p>
-    <p style="margin-top:12px;">As duas peças de maior alcance (04/09 e 09/09) foram publicadas às 11h30, enquanto a maior parte das peças sai às 8h; com o que temos, não dá para separar o efeito do horário do efeito da peça, e vale publicar o próximo bastidor de procedimento às 8h para saber.</p>
+    <p>As peças que lideraram novembro abrem com algo que a pessoa reconhece em si ou está vivendo: o teste da cadeira (20/11), a dúvida "melhorou, posso parar?" (27/11), a dor no joelho que pode vir do quadril (25/11) e a indicação de prótese (30/11). A exceção é o 04/11, terceiro maior alcance do mês, que abre com o relato de um caso, sem nada que quem assiste reconheça em si. As que ficaram para trás abrem com uma afirmação longa do médico, sem a dúvida de quem lê, e com o exercício já na imagem da capa (23/11) ou com uma frase geral sobre uma cena sem fala (18/11). É o mesmo desenho que separou as peças de setembro e outubro, então o sinal ficou um pouco mais forte, mas a distância entre a melhor e a pior peça de novembro é pequena (338 contra 202 pessoas) e nenhuma passou de 2 vezes a média do mês.</p>
+    <p class="mt">O pedido de novembro, abrir cada vídeo pelo que a pessoa reconhece em si, entrou nos roteiros de 16, 20, 25 e 30/11.</p>
+    <p class="mt">No mês, pesa mais quanta gente cada peça alcança do que a ordem entre elas. Em setembro, as peças de maior alcance foram um caso de paciente com consequência, um bastidor de procedimento, um autoteste e uma comparação; em novembro, os roteiros das sete peças planejadas tratam de força, articulação e exercício, e os três bastidores do mês (04, 09 e 11/11) alcançaram de 244 a 317 pessoas. O de 04/11 é uma gravação de consulta com trechos curtos de procedimento, não um bastidor centrado num procedimento; sobre o conteúdo dos outros dois, não dá pra afirmar. Se um bastidor de procedimento volta a alcançar mais gente, só o teste do próximo passo 1 vai dizer. A abertura também fica como teste, não como regra: o 30/11 já abriu com o objeto na tela no primeiro quadro e teve o segundo menor tempo médio assistido do mês (9,6 s). Nos vídeos de fala, o teste é este: em dois vídeos, um abre com a ação ou o objeto visível no primeiro segundo e o outro só com o Dr. Koka falando. Vamos olhar se o primeiro tem tempo médio assistido pelo menos 2 segundos maior e mais compartilhamentos, 14 dias depois da publicação do segundo. Com um vídeo de cada lado, o resultado é indício, não prova.</p>
   </div>
 </div>
 
-<!-- ======================= PRÓXIMOS PASSOS ======================= -->
 <div class="bloco" id="proximos-passos">
   <div class="bloco-titulo">Próximos passos</div>
   <div class="leitura-bloco">
-    <p>1. Criar no CRM a origem "veio pelo Instagram". Hoje quem chega pelo perfil entra como indicação ou ação interna, e não há como saber quanto do faturamento passou pelo Instagram.<br>
-    2. Anotar no próprio negócio, a partir de novembro, quando o fechamento veio do retorno da cadência de 30 dias. É o que vai mostrar se a cadência traz procedimento.<br>
-    3. Criar no CRM o tipo "Ondas de choque". Nenhuma aparece lançada em setembro e outubro; as consultas de R$350 a R$600 do período foram tratadas como consultas particulares ou de outro convênio.<br>
-    4. Pergunta para o Dr. Koka: dois negócios, de pacientes com entrada em 02/09 e 14/09 e proposta de R$6.000 cada, foram marcados como ganhos na limpeza da base de 09/10, sem venda lançada. Houve venda desses protocolos?<br>
-    5. Gravação de novembro: cada vídeo começa pelo que a pessoa reconhece em si e mostra na imagem o que está sendo dito.<br>
-    6. Teste de fala: gravar um caso de fratura no formato de 02/10 mudando uma coisa só, com 8 a 10 segundos de fala que transformem o caso em aviso para quem assiste, como em 04/09. Vamos olhar se mais gente compartilha e salva sem que o alcance caia. Com uma peça, o resultado é indício, não prova.</p>
+    <p>1. Publicar entre os vídeos da série de 2 a 3 bastidores centrados num procedimento, como o de 09/09, no horário de sempre (8h). Vamos olhar se pelo menos uma passa de 394 pessoas alcançadas (1,5 vez a mediana dos vídeos de novembro), 14 dias depois da publicação de cada uma.<br>
+    2. Perguntar na consulta, ou na chegada, como o paciente conheceu o Dr. Koka e anotar no CRM. Hoje, nos atendimentos com origem anotada, ela é indicação ou ação interna; nenhum registro aponta o Instagram, e não sabemos se a pergunta é feita.<br>
+    3. Pergunta para o Dr. Koka, que segue em aberto desde o último ciclo: houve venda dos dois protocolos de R$6.000, de pacientes com entrada em 02/09 e 14/09?</p>
   </div>
 </div>
 
@@ -1135,11 +1074,6 @@ body {
   </div>
   <div class="titulo-banner">Obrigado por mais um ciclo de trabalho e aprendizado!</div>
   <div class="texto-banner">Dr. Koka, seguimos construindo. Com carinho e estratégia, equipe Studio131.</div>
-</div>
-
-<div class="rodape">
-  Método Studio131 · Consultoria Estratégica de Conteúdo e Posicionamento<br>
-  STUDIO131 · Dr. Koka · Setembro e Outubro/2026
 </div>
 
 </body>
